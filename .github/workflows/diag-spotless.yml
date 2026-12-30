@@ -1,0 +1,84 @@
+# TEMPORARY diagnostic workflow - to be deleted before merge.
+name: Diag spotless
+
+on:
+  push:
+    branches: [ arena/** ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout mod repo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          submodules: recursive
+
+      - name: Determine JDK versions
+        id: list-jdk-versions
+        shell: bash
+        run: |
+          (
+            echo 'java-versions<<EOF'
+            echo 8
+            echo 17
+            echo 21
+            if [[ -f gradle/gradle-daemon-jvm.properties ]]; then
+              yq -pprops -oprops '.toolchainVersion' gradle/gradle-daemon-jvm.properties
+            fi
+            echo EOF
+          ) | tee -a "${GITHUB_OUTPUT}"
+
+      - name: Set up JDK versions
+        uses: actions/setup-java@v5
+        with:
+          java-version: ${{ steps.list-jdk-versions.outputs.java-versions }}
+          distribution: 'zulu'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          build-scan-publish: true
+          build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
+          build-scan-terms-of-use-agree: "yes"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Setup the workspace
+        run: ./gradlew --build-cache --info --stacktrace setupCIWorkspace > setup.log 2>&1 || { grep -A40 "What went wrong" setup.log | head -45 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
+
+      - name: Spotless check (captured)
+        id: spotless
+        run: |
+          set +e
+          ./gradlew --build-cache spotlessCheck > spotless.log 2>&1
+          code=$?
+          echo "spotless-exit=$code"
+          grep -m1 "BUILD SUCCESSFUL\|BUILD FAILED" spotless.log | while IFS= read -r l; do echo "::error::RESULT: $l"; done
+          grep -B1 -A8 "had format violations" spotless.log | head -30 | while IFS= read -r l; do echo "::error::$l"; done
+          awk '/What went wrong/{f=1} f{print} f&&/^\* Try:/{exit}' spotless.log | head -45 | while IFS= read -r l; do echo "::error::$l"; done
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Apply spotless and push fixes to branch
+        if: ${{ steps.spotless.outputs.code != '0' }}
+        run: |
+          ./gradlew --build-cache spotlessApply > apply.log 2>&1 || { grep -A40 "What went wrong" apply.log | head -45 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
+          git diff --stat | while IFS= read -r l; do echo "::warning::diffstat: $l"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "::error::spotlessApply produced no changes although spotlessCheck failed"
+            exit 1
+          fi
+          git commit -m "Apply spotless formatting (CI bot)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "::warning::Pushed spotlessApply commit to ${GITHUB_REF_NAME}"
