@@ -108,10 +108,9 @@ public class FakeWorld extends World {
     public static class SilentObjectCreator {
 
         /**
-         * Creates an instance without a fully functional {@code World} construction. The real
-         * (private) constructor is attempted first so that {@code World} fields are properly
-         * initialised; only if it fails do we fall back to allocating the object without running
-         * any constructor, which is how this class was originally created.
+         * Creates an instance without a fully functional {@code World} construction. The real (private) constructor is
+         * attempted first so that {@code World} fields are properly initialised; only if it fails do we fall back to
+         * allocating the object without running any constructor, which is how this class was originally created.
          */
         public static <T> T create(Class<T> clazz) {
             Throwable primaryFailure;

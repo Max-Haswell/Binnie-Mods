@@ -64,14 +64,8 @@ public class MachineRendererForestry {
         }
 
         try {
-            MachineRendererForestry.renderMethod.invoke(
-                    instance,
-                    TankRenderInfo.EMPTY,
-                    TankRenderInfo.EMPTY,
-                    ForgeDirection.UP,
-                    x,
-                    y,
-                    z);
+            MachineRendererForestry.renderMethod
+                    .invoke(instance, TankRenderInfo.EMPTY, TankRenderInfo.EMPTY, ForgeDirection.UP, x, y, z);
         } catch (InvocationTargetException ex) {
             Throwable cause = ex.getTargetException() != null ? ex.getTargetException() : ex;
             failed.add(name);

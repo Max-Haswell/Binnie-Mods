@@ -8,8 +8,8 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import org.apache.logging.log4j.Level;
 
-import io.netty.buffer.ByteBuf;
 import cpw.mods.fml.common.FMLLog;
+import io.netty.buffer.ByteBuf;
 
 public class MessageBase {
 

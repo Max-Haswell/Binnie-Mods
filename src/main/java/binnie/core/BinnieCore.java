@@ -216,8 +216,7 @@ public class BinnieCore extends AbstractMod {
         @SubscribeEvent
         public void handleSpeciesDiscovered(ForestryEvent.SpeciesDiscovered event) {
             try {
-                net.minecraft.server.MinecraftServer server = FMLCommonHandler.instance()
-                        .getMinecraftServerInstance();
+                net.minecraft.server.MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
                 if (server == null || event.tracker == null || event.username == null) {
                     return;
                 }

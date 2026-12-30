@@ -1,7 +1,7 @@
 package binnie.extratrees;
 
-import static binnie.extratrees.ExtraTrees.ET_MOD_NAME;
 import static binnie.extratrees.ExtraTrees.ET_MODID;
+import static binnie.extratrees.ExtraTrees.ET_MOD_NAME;
 
 import net.minecraft.block.Block;
 

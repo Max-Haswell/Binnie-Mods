@@ -1,0 +1,35 @@
+
+> Configure project :
+You might want to check out './gradlew :faq' if your build fails.
+Build script update from 2.0.34 to 2.0.38 available! Run ./gradlew updateBuildScript
+Recommend replacing '4.19.0' with '4.19' for Eclipse JDT
+'indentWithSpaces' is deprecated, use 'leadingTabsToSpaces' in your gradle build script instead.
+'indentWithSpaces' is deprecated, use 'leadingTabsToSpaces' in your gradle build script instead.
+
+> Task :spotlessJava UP-TO-DATE
+> Task :spotlessJavaApply
+> Task :spotlessKotlin
+> Task :spotlessKotlinApply
+> Task :spotlessMisc
+> Task :spotlessMiscApply
+> Task :spotlessScala
+> Task :spotlessScalaApply
+> Task :spotlessApply
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798642636624.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Binnie-Mods/Binnie-Mods/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 9s
+8 actionable tasks: 7 executed, 1 up-to-date
+
+Publishing Build Scan to Develocity...
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-scans/__run_3-1798642636624.json
+https://gradle.com/s/bsa7ev4ttup2o
+
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html

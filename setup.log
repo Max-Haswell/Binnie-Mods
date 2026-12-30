@@ -1,0 +1,300 @@
+Initialized native services in: /home/runner/.gradle/native
+Initialized jansi services in: /home/runner/.gradle/native
+Removing 0 daemon stop events from registry
+Starting a Gradle Daemon (subsequent builds will be faster)
+Starting process 'command '/usr/lib/jvm/temurin-11-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm10766237503219862994probe Command: /usr/lib/jvm/temurin-11-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/usr/lib/jvm/temurin-25-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm3210085526194627370probe Command: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm10234141142406523531probe Command: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Starting process 'command '/usr/lib/jvm/temurin-17-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm6023967747939491918probe Command: /usr/lib/jvm/temurin-17-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/usr/lib/jvm/temurin-25-jdk-amd64/bin/java''
+Successfully started process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java''
+Successfully started process 'command '/usr/lib/jvm/temurin-11-jdk-amd64/bin/java''
+Successfully started process 'command '/usr/lib/jvm/temurin-17-jdk-amd64/bin/java''
+Received JVM installation metadata from '/usr/lib/jvm/temurin-25-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64, JAVA_VERSION=25.0.5.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.5.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.5.1+2-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Received JVM installation metadata from '/opt/hostedtoolcache/Java_Zulu_jdk/25.0.5-1.2/x64': {JAVA_HOME=/opt/hostedtoolcache/Java_Zulu_jdk/25.0.5-1.2/x64, JAVA_VERSION=25.0.5.1, JAVA_VENDOR=Azul Systems, Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.5.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.5.1+2-LTS, VM_VENDOR=Azul Systems, Inc., OS_ARCH=amd64}
+Received JVM installation metadata from '/usr/lib/jvm/temurin-11-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-11-jdk-amd64, JAVA_VERSION=11.0.33.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=11.0.33.1+1, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=11.0.33.1+1, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Received JVM installation metadata from '/usr/lib/jvm/temurin-17-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64, JAVA_VERSION=17.0.21.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=17.0.21.1+2, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=17.0.21.1+2, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Received JVM installation metadata from '/usr/lib/jvm/temurin-21-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-21-jdk-amd64, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1+2-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Starting process 'Gradle build daemon'. Working directory: /home/runner/.gradle/daemon/9.7.1 Command: /opt/hostedtoolcache/Java_Zulu_jdk/25.0.5-1.2/x64/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -XX:MaxMetaspaceSize=384m -XX:+HeapDumpOnOutOfMemoryError -Xms256m -Xmx512m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -cp /home/runner/.gradle/wrapper/dists/gradle-9.7.1-bin/1w1c7tv4s851m17nbqdsro2tv/gradle-9.7.1/lib/gradle-daemon-main-9.7.1.jar -javaagent:/home/runner/.gradle/wrapper/dists/gradle-9.7.1-bin/1w1c7tv4s851m17nbqdsro2tv/gradle-9.7.1/lib/agents/gradle-instrumentation-agent-9.7.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.7.1
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 0.871 secs.
+The client will now receive all logging from the daemon (pid: 2788). The daemon log file: /home/runner/.gradle/daemon/9.7.1/daemon-2788.out.log
+Starting build in new daemon [memory: 512 MiB]
+Using 4 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, isolatedProjectsDiagnostics=false, isolatedProjectsDangerouslyIgnoreProblems=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, vintage=true}
+Received JVM installation metadata from '/opt/hostedtoolcache/Java_Zulu_jdk/25.0.5-1.2/x64': {JAVA_HOME=/opt/hostedtoolcache/Java_Zulu_jdk/25.0.5-1.2/x64, JAVA_VERSION=25.0.5.1, JAVA_VENDOR=Azul Systems, Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.5.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.5.1+2-LTS, VM_VENDOR=Azul Systems, Inc., OS_ARCH=amd64}
+Watching the file system is configured to be enabled if available
+Now considering [/home/runner/work/Binnie-Mods/Binnie-Mods] as hierarchies to watch
+File system watching is active
+Develocity plugins resolution: https://plugins.gradle.org/m2
+Starting Build
+Resolved plugin [id: 'com.gtnewhorizons.gtnhsettingsconvention', version: '2.0.34']
+Adding Spotless 8.10.2 to classpath due to Java 25
+Settings evaluated using settings file '/home/runner/work/Binnie-Mods/Binnie-Mods/settings.gradle'.
+Applying com.gradle.develocity.agent.gradle.DevelocityPlugin with version 4.3.2 via init script
+Setting captureFileFingerprints: true
+Accepting Gradle Terms of Use: https://gradle.com/terms-of-service
+Setting uploadInBackground: false
+Applying com.gradle.CommonCustomUserDataGradlePlugin with version 2.1 via init script
+Using local directory build cache for the root build (location = /home/runner/.gradle/caches/build-cache-1, remove unused entries = after 7 days).
+Projects loaded. Root project using build file '/home/runner/work/Binnie-Mods/Binnie-Mods/build.gradle'.
+Included projects: [root project 'Binnie-Mods']
+
+> Configure project :
+Evaluating root project 'Binnie-Mods' using build file '/home/runner/work/Binnie-Mods/Binnie-Mods/build.gradle'.
+Resolved plugin [id: 'com.gtnewhorizons.gtnhconvention']
+Starting process 'command 'git''. Working directory: /home/runner/work/Binnie-Mods/Binnie-Mods Command: git describe --tags --always --first-parent --abbrev=7 --match=* HEAD
+Successfully started process 'command 'git''
+Starting process 'command 'git''. Working directory: /home/runner/work/Binnie-Mods/Binnie-Mods Command: git status --porcelain
+Successfully started process 'command 'git''
+Starting process 'command 'git''. Working directory: /home/runner/work/Binnie-Mods/Binnie-Mods Command: git branch --show-current
+Successfully started process 'command 'git''
+Starting process 'command 'git''. Working directory: /home/runner/work/Binnie-Mods/Binnie-Mods Command: git rev-parse HEAD
+Successfully started process 'command 'git''
+file or directory '/home/runner/work/Binnie-Mods/Binnie-Mods/src/api/resources', not found
+You might want to check out './gradlew :faq' if your build fails.
+Cached resource https://nexus.gtnewhorizons.com/repository/public/com/gtnewhorizons/gtnhgradle/maven-metadata.xml is up-to-date (lastModified: Wed Dec 30 09:46:39 UTC 2026).
+Build script update from 2.0.34 to 2.0.38 available! Run ./gradlew updateBuildScript
+All projects evaluated.
+Task name matched 'setupCIWorkspace'
+Selected primary task 'setupCIWorkspace' from project :
+Starting process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm9721357726971989924probe Command: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java''
+Received JVM installation metadata from '/usr/lib/jvm/temurin-21-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-21-jdk-amd64, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1+2-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Starting process 'command '/opt/hostedtoolcache/Java_Zulu_jdk/21.0.13-1.2/x64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm3395221395567945680probe Command: /opt/hostedtoolcache/Java_Zulu_jdk/21.0.13-1.2/x64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/opt/hostedtoolcache/Java_Zulu_jdk/21.0.13-1.2/x64/bin/java''
+Received JVM installation metadata from '/opt/hostedtoolcache/Java_Zulu_jdk/21.0.13-1.2/x64': {JAVA_HOME=/opt/hostedtoolcache/Java_Zulu_jdk/21.0.13-1.2/x64, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Azul Systems, Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1+2-LTS, VM_VENDOR=Azul Systems, Inc., OS_ARCH=amd64}
+Starting process 'command '/usr/lib/jvm/temurin-25-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm9046135482871387455probe Command: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/usr/lib/jvm/temurin-25-jdk-amd64/bin/java''
+Received JVM installation metadata from '/usr/lib/jvm/temurin-25-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64, JAVA_VERSION=25.0.5.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.5.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.5.1+2-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Starting process 'command '/usr/lib/jvm/temurin-11-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm10504740925432069673probe Command: /usr/lib/jvm/temurin-11-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/usr/lib/jvm/temurin-11-jdk-amd64/bin/java''
+Received JVM installation metadata from '/usr/lib/jvm/temurin-11-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-11-jdk-amd64, JAVA_VERSION=11.0.33.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=11.0.33.1+1, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=11.0.33.1+1, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Starting process 'command '/opt/hostedtoolcache/Java_Zulu_jdk/8.0.514-1/x64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm13530452385587899775probe Command: /opt/hostedtoolcache/Java_Zulu_jdk/8.0.514-1/x64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/opt/hostedtoolcache/Java_Zulu_jdk/8.0.514-1/x64/bin/java''
+Received JVM installation metadata from '/opt/hostedtoolcache/Java_Zulu_jdk/8.0.514-1/x64': {JAVA_HOME=/opt/hostedtoolcache/Java_Zulu_jdk/8.0.514-1/x64/jre, JAVA_VERSION=1.8.0_514, JAVA_VENDOR=Azul Systems, Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=1.8.0_514-b01, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.514-b01, VM_VENDOR=Azul Systems, Inc., OS_ARCH=amd64}
+Starting process 'command '/opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-1.2/x64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm6761132818127686229probe Command: /opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-1.2/x64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-1.2/x64/bin/java''
+Received JVM installation metadata from '/opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-1.2/x64': {JAVA_HOME=/opt/hostedtoolcache/Java_Zulu_jdk/17.0.21-1.2/x64, JAVA_VERSION=17.0.21.1, JAVA_VENDOR=Azul Systems, Inc., RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=17.0.21.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=17.0.21.1+2-LTS, VM_VENDOR=Azul Systems, Inc., OS_ARCH=amd64}
+Starting process 'command '/usr/lib/jvm/temurin-17-jdk-amd64/bin/java''. Working directory: /home/runner/.gradle/.tmp/tmp-jvm11097984348584088322probe Command: /usr/lib/jvm/temurin-17-jdk-amd64/bin/java -Xmx32m -Xms32m -cp . JavaProbe
+Successfully started process 'command '/usr/lib/jvm/temurin-17-jdk-amd64/bin/java''
+Received JVM installation metadata from '/usr/lib/jvm/temurin-17-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64, JAVA_VERSION=17.0.21.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=17.0.21.1+2, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=17.0.21.1+2, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Tasks to be executed: [task ':extractNatives2', task ':generateForgeSrgMappings', task ':createMcLauncherFiles', task ':compileMcLauncherJava', task ':processMcLauncherResources', task ':mcLauncherClasses', task ':packageMcLauncher', task ':compileInjectedInterfacesJava', task ':extractDependencyATs', task ':downloadVanillaJars', task ':mergeVanillaSidedJars', task ':deobfuscateMergedJarToSrg', task ':downloadFernflower', task ':decompileSrgJar', task ':cleanupDecompSrgJar', task ':patchDecompiledJar', task ':applyJST', task ':remapDecompiledJar', task ':decompressDecompiledSources', task ':processInjectedInterfacesResources', task ':injectedInterfacesClasses', task ':compilePatchedMcJava', task ':processPatchedMcResources', task ':patchedMcClasses', task ':packagePatchedMc', task ':setupCIWorkspace']
+Tasks that were excluded: []
+Resolve mutations for :extractNatives2 (Thread[#103,Execution worker,5,main]) started.
+:extractNatives2 (Thread[#103,Execution worker,5,main]) started.
+
+> Task :extractNatives2
+Caching disabled for task ':extractNatives2' because:
+  Caching has not been enabled for the task
+Task ':extractNatives2' is not up-to-date because:
+  No history is available.
+Resolve mutations for :generateForgeSrgMappings (Thread[#103,Execution worker,5,main]) started.
+:generateForgeSrgMappings (Thread[#103,Execution worker,5,main]) started.
+
+> Task :generateForgeSrgMappings SKIPPED
+Skipping task ':generateForgeSrgMappings' as task onlyIf 'Task satisfies onlyIf spec' is false.
+Resolve mutations for :createMcLauncherFiles (Thread[#103,Execution worker,5,main]) started.
+:createMcLauncherFiles (Thread[#103,Execution worker,5,main]) started.
+
+> Task :createMcLauncherFiles
+Caching disabled for task ':createMcLauncherFiles' because:
+  Caching has not been enabled for the task
+Task ':createMcLauncherFiles' is not up-to-date because:
+  No history is available.
+Resolve mutations for :compileMcLauncherJava (Thread[#103,Execution worker,5,main]) started.
+:compileMcLauncherJava (Thread[#103,Execution worker,5,main]) started.
+
+> Task :compileMcLauncherJava FROM-CACHE
+Build cache key for task ':compileMcLauncherJava' is 69e22f2d1b36304025c151e92157a333
+Task ':compileMcLauncherJava' is not up-to-date because:
+  No history is available.
+Loaded cache entry for task ':compileMcLauncherJava' with cache key 69e22f2d1b36304025c151e92157a333
+Resolve mutations for :processMcLauncherResources (Thread[#103,Execution worker,5,main]) started.
+:processMcLauncherResources (Thread[#103,Execution worker,5,main]) started.
+
+> Task :processMcLauncherResources NO-SOURCE
+Skipping task ':processMcLauncherResources' as it has no source files and no previous output files.
+Resolve mutations for :mcLauncherClasses (Thread[#103,Execution worker,5,main]) started.
+:mcLauncherClasses (Thread[#103,Execution worker,5,main]) started.
+
+> Task :mcLauncherClasses UP-TO-DATE
+Skipping task ':mcLauncherClasses' as it has no actions.
+Resolve mutations for :packageMcLauncher (Thread[#103,Execution worker,5,main]) started.
+:packageMcLauncher (Thread[#103,Execution worker,5,main]) started.
+
+> Task :packageMcLauncher
+Caching disabled for task ':packageMcLauncher' because:
+  Not worth caching
+Task ':packageMcLauncher' is not up-to-date because:
+  No history is available.
+file or directory '/home/runner/work/Binnie-Mods/Binnie-Mods/build/resources/mcLauncher', not found
+Resolve mutations for :compileInjectedInterfacesJava (Thread[#103,Execution worker,5,main]) started.
+:compileInjectedInterfacesJava (Thread[#103,Execution worker,5,main]) started.
+
+> Task :compileInjectedInterfacesJava NO-SOURCE
+Skipping task ':compileInjectedInterfacesJava' as it has no source files and no previous output files.
+Resolve mutations for :extractDependencyATs (Thread[#103,Execution worker,5,main]) started.
+:extractDependencyATs (Thread[#103,Execution worker,5,main]) started.
+
+> Task :extractDependencyATs SKIPPED
+Skipping task ':extractDependencyATs' as task onlyIf 'useDependencyAccessTransformers set in minecraft{}' is false.
+Resolve mutations for :downloadVanillaJars (Thread[#103,Execution worker,5,main]) started.
+:downloadVanillaJars (Thread[#103,Execution worker,5,main]) started.
+
+> Task :downloadVanillaJars SKIPPED
+Skipping task ':downloadVanillaJars' as task onlyIf 'Task satisfies onlyIf spec' is false.
+Resolve mutations for :mergeVanillaSidedJars (Thread[#103,Execution worker,5,main]) started.
+:mergeVanillaSidedJars (Thread[#103,Execution worker,5,main]) started.
+
+> Task :mergeVanillaSidedJars
+Build cache key for task ':mergeVanillaSidedJars' is b135d7fc3bd6cf2228ead6295a79a3d4
+Task ':mergeVanillaSidedJars' is not up-to-date because:
+  Task.upToDateWhen is false.
+Stored cache entry for task ':mergeVanillaSidedJars' with cache key b135d7fc3bd6cf2228ead6295a79a3d4
+Resolve mutations for :deobfuscateMergedJarToSrg (Thread[#103,Execution worker,5,main]) started.
+:deobfuscateMergedJarToSrg (Thread[#103,Execution worker,5,main]) started.
+
+> Task :deobfuscateMergedJarToSrg
+Build cache key for task ':deobfuscateMergedJarToSrg' is 8a6561e2b23b0bbe27a54c7bcc440716
+Task ':deobfuscateMergedJarToSrg' is not up-to-date because:
+  Task.upToDateWhen is false.
+Applying SpecialSource
+Loading 2 AccessTransformers
+/home/runner/.gradle/caches/minecraft/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/unpacked/src/main/resources/fml_at.cfg
+Loading AccessTransformer /home/runner/.gradle/caches/minecraft/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/unpacked/src/main/resources/fml_at.cfg
+/home/runner/.gradle/caches/minecraft/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/unpacked/src/main/resources/forge_at.cfg
+Loading AccessTransformer /home/runner/.gradle/caches/minecraft/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/unpacked/src/main/resources/forge_at.cfg
+INFO: merging AccessMap net/minecraft/item/ItemBlock/field_150939_a from AccessChange(clear=0, set=0, vis=1) with AccessChange(clear=0, set=0, vis=1)
+Renamed 0 AT entries
+Applying Exceptor
+Cleaning up generated debuginfo
+Stored cache entry for task ':deobfuscateMergedJarToSrg' with cache key 8a6561e2b23b0bbe27a54c7bcc440716
+Resolve mutations for :downloadFernflower (Thread[#103,Execution worker,5,main]) started.
+:downloadFernflower (Thread[#103,Execution worker,5,main]) started.
+
+> Task :downloadFernflower SKIPPED
+Skipping task ':downloadFernflower' as task onlyIf 'Task satisfies onlyIf spec' is false.
+Resolve mutations for :decompileSrgJar (Thread[#103,Execution worker,5,main]) started.
+:decompileSrgJar (Thread[#103,Execution worker,5,main]) started.
+
+> Task :decompileSrgJar
+Caching disabled for task ':decompileSrgJar' because:
+  Uses an internal caching mechanism
+Task ':decompileSrgJar' is not up-to-date because:
+  Task.upToDateWhen is false.
+Using cached decompiled jar from /home/runner/.gradle/caches/retro_futura_gradle/fernflower-cache/f857d0a5dc440e9576a099ffe2dcf0f57f62ec6a9a90cdd7e8a27d4573e0504b-d253f2106b6c42cd09e68e3eb271a05bffc1063ab065ac1a7425f1586d3b5891.jar
+Resolve mutations for :cleanupDecompSrgJar (Thread[#103,Execution worker,5,main]) started.
+:cleanupDecompSrgJar (Thread[#103,Execution worker,5,main]) started.
+
+> Task :cleanupDecompSrgJar
+Caching disabled for task ':cleanupDecompSrgJar' because:
+  Caching has not been enabled for the task
+Task ':cleanupDecompSrgJar' is not up-to-date because:
+  Task.upToDateWhen is false.
+Fixup stage 1 - applying FF patches
+  Stage 1 took 3158 ms
+Fixup stage 2 - applying MCP patches
+  Stage 2 took 86 ms
+Fixup stage 3 - applying MCP cleanup
+  Stage 3 took 5220 ms
+Saving the fixed-up jar
+Resolve mutations for :patchDecompiledJar (Thread[#103,Execution worker,5,main]) started.
+:patchDecompiledJar (Thread[#103,Execution worker,5,main]) started.
+
+> Task :patchDecompiledJar
+Custom actions are attached to task ':patchDecompiledJar'.
+Build cache key for task ':patchDecompiledJar' is 49bd4311c22be86d2e19f029e2e700d6
+Task ':patchDecompiledJar' is not up-to-date because:
+  Task.upToDateWhen is false.
+Patching sources: 2 patch archives, 2 injection directories
+Applied 311 patches
+Stored cache entry for task ':patchDecompiledJar' with cache key 49bd4311c22be86d2e19f029e2e700d6
+Resolve mutations for :applyJST (Thread[#103,Execution worker,5,main]) started.
+:applyJST (Thread[#103,Execution worker,5,main]) started.
+
+> Task :applyJST
+Build cache key for task ':applyJST' is 9066836267c2f551d50756f4275007ba
+Task ':applyJST' is not up-to-date because:
+  Task.upToDateWhen is false.
+Stored cache entry for task ':applyJST' with cache key 9066836267c2f551d50756f4275007ba
+Resolve mutations for :remapDecompiledJar (Thread[#103,Execution worker,5,main]) started.
+:remapDecompiledJar (Thread[#103,Execution worker,5,main]) started.
+
+> Task :remapDecompiledJar
+Custom actions are attached to task ':remapDecompiledJar'.
+Build cache key for task ':remapDecompiledJar' is 7601adbd67efbbe2682852a5960e6171
+Task ':remapDecompiledJar' is not up-to-date because:
+  Task.upToDateWhen is false.
+Applied 589 missing generics
+Stored cache entry for task ':remapDecompiledJar' with cache key 7601adbd67efbbe2682852a5960e6171
+Resolve mutations for :decompressDecompiledSources (Thread[#103,Execution worker,5,main]) started.
+:decompressDecompiledSources (Thread[#103,Execution worker,5,main]) started.
+
+> Task :decompressDecompiledSources
+Caching disabled for task ':decompressDecompiledSources' because:
+  Not worth caching
+Task ':decompressDecompiledSources' is not up-to-date because:
+  No history is available.
+Resolve mutations for :processInjectedInterfacesResources (Thread[#103,Execution worker,5,main]) started.
+:processInjectedInterfacesResources (Thread[#103,Execution worker,5,main]) started.
+
+> Task :processInjectedInterfacesResources NO-SOURCE
+Skipping task ':processInjectedInterfacesResources' as it has no source files and no previous output files.
+Resolve mutations for :injectedInterfacesClasses (Thread[#103,Execution worker,5,main]) started.
+:injectedInterfacesClasses (Thread[#103,Execution worker,5,main]) started.
+
+> Task :injectedInterfacesClasses UP-TO-DATE
+Skipping task ':injectedInterfacesClasses' as it has no actions.
+Resolve mutations for :compilePatchedMcJava (Thread[#103,Execution worker,5,main]) started.
+:compilePatchedMcJava (Thread[#103,Execution worker,5,main]) started.
+
+> Task :compilePatchedMcJava FROM-CACHE
+Build cache key for task ':compilePatchedMcJava' is 8776a0a20bcc04b2d0cfe28bd0a4b2d6
+Task ':compilePatchedMcJava' is not up-to-date because:
+  No history is available.
+Loaded cache entry for task ':compilePatchedMcJava' with cache key 8776a0a20bcc04b2d0cfe28bd0a4b2d6
+Resolve mutations for :processPatchedMcResources (Thread[#103,Execution worker,5,main]) started.
+:processPatchedMcResources (Thread[#103,Execution worker,5,main]) started.
+
+> Task :processPatchedMcResources
+Caching disabled for task ':processPatchedMcResources' because:
+  Not worth caching
+Task ':processPatchedMcResources' is not up-to-date because:
+  No history is available.
+Resolve mutations for :patchedMcClasses (Thread[#103,Execution worker,5,main]) started.
+:patchedMcClasses (Thread[#103,Execution worker,5,main]) started.
+
+> Task :patchedMcClasses
+Skipping task ':patchedMcClasses' as it has no actions.
+Resolve mutations for :packagePatchedMc (Thread[#103,Execution worker,5,main]) started.
+:packagePatchedMc (Thread[#103,Execution worker,5,main]) started.
+
+> Task :packagePatchedMc
+Caching disabled for task ':packagePatchedMc' because:
+  Not worth caching
+Task ':packagePatchedMc' is not up-to-date because:
+  No history is available.
+Resolve mutations for :setupCIWorkspace (Thread[#103,Execution worker,5,main]) started.
+:setupCIWorkspace (Thread[#103,Execution worker,5,main]) started.
+
+> Task :setupCIWorkspace
+Skipping task ':setupCIWorkspace' as it has no actions.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798642599071.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Binnie-Mods/Binnie-Mods/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 34s
+15 actionable tasks: 13 executed, 2 from cache
+
+Publishing Build Scan to Develocity...
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-scans/__run_2-1798642599071.json
+https://gradle.com/s/srwhhqqmrp46q
+
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
