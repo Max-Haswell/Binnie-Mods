@@ -12,6 +12,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.EnumPlantType;
 
+import org.apache.logging.log4j.Level;
+
 import com.mojang.authlib.GameProfile;
 
 import binnie.Binnie;
@@ -79,6 +81,7 @@ import binnie.extratrees.worldgen.WorldGenWesternHemlock;
 import binnie.extratrees.worldgen.WorldGenWhitebeam;
 import binnie.extratrees.worldgen.WorldGenYew;
 import binnie.genetics.genetics.AlleleHelper;
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import forestry.api.apiculture.EnumBeeChromosome;
@@ -794,7 +797,7 @@ public enum ExtraTreeSpecies implements IAlleleTreeSpecies, IIconProvider, IGerm
             try {
                 return gen.getConstructor(ITreeGenData.class).newInstance(tree);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                FMLLog.log(Level.ERROR, ex, "[Binnie] Failed to instantiate custom tree generator %s", gen);
                 // ignored
             }
         }
@@ -1043,7 +1046,7 @@ public enum ExtraTreeSpecies implements IAlleleTreeSpecies, IIconProvider, IGerm
             }
             return texture.getPlain();
         } catch (Exception e) {
-            e.printStackTrace();
+            FMLLog.log(Level.ERROR, e, "[Binnie] Failed to resolve leaf texture for leaf type %s", leafType);
         }
         return null;
     }

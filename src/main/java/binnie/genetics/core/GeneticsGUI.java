@@ -7,6 +7,8 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import org.apache.logging.log4j.Level;
+
 import binnie.core.craftgui.minecraft.Window;
 import binnie.core.gui.IBinnieGUID;
 import binnie.genetics.craftgui.WindowAcclimatiser;
@@ -21,6 +23,7 @@ import binnie.genetics.craftgui.WindowPolymeriser;
 import binnie.genetics.craftgui.WindowSequencer;
 import binnie.genetics.craftgui.WindowSplicer;
 import binnie.genetics.gui.WindowAnalyst;
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.relauncher.Side;
 
 public enum GeneticsGUI implements IBinnieGUID {
@@ -84,7 +87,7 @@ public enum GeneticsGUI implements IBinnieGUID {
                 window = getWindow(player, object, side);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            FMLLog.log(Level.ERROR, e, "[Binnie] Failed to open %s GUI", this);
         }
         return window;
     }

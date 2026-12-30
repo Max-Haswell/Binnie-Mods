@@ -12,6 +12,9 @@ import binnie.core.network.packet.MessageMetadata;
 
 public class TileEntityMetadata extends TileEntity {
 
+    /** Client event id used to push a new tile metadata value to the client. */
+    private static final int CLIENT_EVENT_SET_METADATA = 42;
+
     private int meta;
     private boolean droppedBlock;
 
@@ -21,8 +24,7 @@ public class TileEntityMetadata extends TileEntity {
 
     @Override
     public boolean receiveClientEvent(int id, int meta) {
-        // TODO fix magic const
-        if (id == 42) {
+        if (id == CLIENT_EVENT_SET_METADATA) {
             this.meta = meta;
             worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
         }

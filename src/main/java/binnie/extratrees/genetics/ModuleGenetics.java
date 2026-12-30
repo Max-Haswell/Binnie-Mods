@@ -7,6 +7,7 @@ import java.util.Locale;
 import binnie.Binnie;
 import binnie.core.BinnieCore;
 import binnie.core.IInitializable;
+import cpw.mods.fml.common.FMLLog;
 import forestry.api.genetics.AlleleManager;
 import forestry.api.genetics.IClassification;
 
@@ -101,7 +102,7 @@ public class ModuleGenetics implements IInitializable {
                                 IClassification.EnumClassLevel.values()[currentLevel],
                                 nextLevel);
                         parent.addMemberGroup(clss);
-                        System.out.println("Went from " + clss.getScientific() + " to " + parent.getScientific());
+                        FMLLog.fine("[Binnie] Went from %s to %s", clss.getScientific(), parent.getScientific());
                         clss = parent;
                         break;
                     }

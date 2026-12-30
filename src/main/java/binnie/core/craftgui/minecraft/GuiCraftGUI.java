@@ -18,6 +18,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 
+import org.apache.logging.log4j.Level;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
@@ -33,6 +34,7 @@ import binnie.core.craftgui.geometry.IBorder;
 import binnie.core.craftgui.geometry.IPoint;
 import binnie.core.craftgui.minecraft.control.ControlSlotBase;
 import binnie.core.nei.NEIHook;
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -209,7 +211,7 @@ public class GuiCraftGUI extends GuiContainer {
                     renderItem(new IPoint(0.0f, 0.0f), stack, false);
                     GL11.glPopMatrix();
                 } catch (NBTException e) {
-                    e.printStackTrace();
+                    FMLLog.log(Level.ERROR, e, "[Binnie] Failed to parse embedded item NBT from tooltip text");
                 }
                 s2 = "   " + s2.replaceAll("~~~(.*?)~~~", "");
             }

@@ -11,6 +11,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import org.apache.logging.log4j.Level;
+
 import com.gtnewhorizon.gtnhlib.reflect.Fields;
 
 import binnie.Binnie;
@@ -19,6 +21,7 @@ import binnie.extratrees.ExtraTrees;
 import binnie.extratrees.block.FruitPod;
 import binnie.extratrees.config.ETConfig;
 import binnie.extratrees.item.Food;
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import forestry.api.arboriculture.EnumTreeChromosome;
@@ -262,7 +265,7 @@ public enum ExtraTreeFruitGene implements IAlleleFruit, IFruitProvider {
                         .getField(Fields.LookupType.DECLARED, "family", IFruitFamily.class)
                         .setValue(prov, familyCitrus);
             } catch (Exception e) {
-                e.printStackTrace();
+                FMLLog.log(Level.ERROR, e, "[Binnie] Failed to set the citrus family on the lemon fruit provider");
             }
         }
 

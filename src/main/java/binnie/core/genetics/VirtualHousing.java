@@ -1,5 +1,6 @@
 package binnie.core.genetics;
 
+import java.util.Collections;
 import java.util.Set;
 
 import net.minecraft.entity.player.EntityPlayer;
@@ -82,7 +83,7 @@ class VirtualHousing implements IHousing {
     }
 
     public Set<IErrorState> getErrorStates() {
-        return null;
+        return Collections.emptySet();
     }
 
     @Override

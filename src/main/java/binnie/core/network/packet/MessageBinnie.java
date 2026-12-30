@@ -2,6 +2,9 @@ package binnie.core.network.packet;
 
 import java.io.IOException;
 
+import org.apache.logging.log4j.Level;
+
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import io.netty.buffer.ByteBuf;
 
@@ -26,7 +29,7 @@ public class MessageBinnie implements IMessage {
         try {
             message.writeData(buf);
         } catch (IOException e) {
-            e.printStackTrace();
+            FMLLog.log(Level.ERROR, e, "[Binnie] Failed to write packet data");
         }
     }
 

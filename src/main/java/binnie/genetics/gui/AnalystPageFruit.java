@@ -8,6 +8,8 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 
+import org.apache.logging.log4j.Level;
+
 import binnie.Binnie;
 import binnie.core.craftgui.IWidget;
 import binnie.core.craftgui.controls.ControlTextCentered;
@@ -16,6 +18,7 @@ import binnie.core.craftgui.geometry.IPoint;
 import binnie.core.craftgui.minecraft.control.ControlItemDisplay;
 import binnie.core.util.I18N;
 import binnie.core.util.UniqueItemStackSet;
+import cpw.mods.fml.common.FMLLog;
 import forestry.api.arboriculture.EnumTreeChromosome;
 import forestry.api.arboriculture.IAlleleFruit;
 import forestry.api.arboriculture.ITree;
@@ -54,7 +57,7 @@ public class AnalystPageFruit extends AnalystPageProduce {
                 Collections.addAll(products, (ItemStack[]) f.get(pod));
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            FMLLog.log(Level.ERROR, e, "[Binnie] Failed to read fruit drops from FruitProviderPod");
         }
 
         if (products.size() > 0) {
@@ -67,6 +70,7 @@ public class AnalystPageFruit extends AnalystPageProduce {
                 ControlItemDisplay d = new ControlItemDisplay(this, (w() - w) / 2.0f + 18 * i, y);
                 d.setTooltip();
                 d.setItemStack(stack);
+                i++;
             }
             y += 26;
         }
@@ -82,6 +86,7 @@ public class AnalystPageFruit extends AnalystPageProduce {
                 ControlItemDisplay d = new ControlItemDisplay(this, (w() - w) / 2.0f + 18 * i, y);
                 d.setTooltip();
                 d.setItemStack(stack);
+                i++;
             }
             y += 26;
         }

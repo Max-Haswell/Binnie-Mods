@@ -135,12 +135,6 @@ public class TreeBreedingSystem extends BreedingSystem {
                 discoveredWoods.add(wood);
             }
 
-            // TODO ???
-            // for (ItemStack wood :
-            // tSpecies.getRoot().templateAsIndividual(getSpeciesRoot().getTemplate(tSpecies.getUID())).getProduceList())
-            // {
-            // this.discoveredWoods.add(wood);
-            // }
             discoveredFruits.addAll(Arrays.asList(genome.getFruitProvider().getProducts()));
         }
     }
@@ -160,12 +154,6 @@ public class TreeBreedingSystem extends BreedingSystem {
                 allWoods.add(wood);
             }
 
-            // TODO ???
-            // for (ItemStack wood :
-            // tSpecies.getRoot().templateAsIndividual(getSpeciesRoot().getTemplate(tSpecies.getUID())).getProduceList())
-            // {
-            // this.allWoods.add(wood);
-            // }
             allFruits.addAll(Arrays.asList(genome.getFruitProvider().getProducts()));
         }
     }

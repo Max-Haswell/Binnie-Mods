@@ -1,6 +1,6 @@
 package binnie.extratrees;
 
-import static binnie.extratrees.ExtraTrees.EB_MOD_NAME;
+import static binnie.extratrees.ExtraTrees.ET_MOD_NAME;
 import static binnie.extratrees.ExtraTrees.ET_MODID;
 
 import net.minecraft.block.Block;
@@ -15,7 +15,6 @@ import binnie.core.gui.IBinnieGUID;
 import binnie.core.item.ItemMisc;
 import binnie.core.network.BinniePacketHandler;
 import binnie.core.proxy.IProxyCore;
-import binnie.extrabees.ExtraBees;
 import binnie.extratrees.block.ModuleBlocks;
 import binnie.extratrees.block.decor.BlockHedge;
 import binnie.extratrees.block.decor.BlockMultiFence;
@@ -42,14 +41,18 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 @Mod(
         modid = ET_MODID,
-        name = EB_MOD_NAME,
+        name = ET_MOD_NAME,
         version = Tags.VERSION,
         useMetadata = true,
         dependencies = "after:BinnieCore")
 public class ExtraTrees extends AbstractMod {
 
     public static final String ET_MODID = "ExtraTrees";
-    public static final String EB_MOD_NAME = "Extra Trees";
+    public static final String ET_MOD_NAME = "Extra Trees";
+
+    /** @deprecated Misnamed alias kept for backwards compatibility; use {@link #ET_MOD_NAME}. */
+    @Deprecated
+    public static final String EB_MOD_NAME = ET_MOD_NAME;
 
     @Mod.Instance("ExtraTrees")
     public static ExtraTrees instance;
@@ -153,7 +156,7 @@ public class ExtraTrees extends AbstractMod {
     public static class PacketHandler extends BinniePacketHandler {
 
         public PacketHandler() {
-            super(ExtraBees.instance);
+            super(ExtraTrees.instance);
         }
     }
 }

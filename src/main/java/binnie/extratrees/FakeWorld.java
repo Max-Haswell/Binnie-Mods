@@ -1,5 +1,6 @@
 package binnie.extratrees;
 
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 
 import net.minecraft.block.Block;
@@ -19,18 +20,6 @@ import forestry.arboriculture.tiles.TileWood;
 import sun.misc.Unsafe;
 
 public class FakeWorld extends World {
-
-    private static final Unsafe unsafe;
-
-    static {
-        try {
-            Field theUnsafe = Unsafe.class.getDeclaredField("theUnsafe");
-            theUnsafe.setAccessible(true);
-            unsafe = (Unsafe) theUnsafe.get(null);
-        } catch (ReflectiveOperationException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     public static FakeWorld instance = SilentObjectCreator.create(FakeWorld.class);
 
@@ -119,13 +108,31 @@ public class FakeWorld extends World {
     public static class SilentObjectCreator {
 
         /**
-         * Creating objects without calling constructors.
+         * Creates an instance without a fully functional {@code World} construction. The real
+         * (private) constructor is attempted first so that {@code World} fields are properly
+         * initialised; only if it fails do we fall back to allocating the object without running
+         * any constructor, which is how this class was originally created.
          */
         public static <T> T create(Class<T> clazz) {
+            Throwable primaryFailure;
             try {
+                Constructor<T> constructor = clazz.getDeclaredConstructor();
+                constructor.setAccessible(true);
+                return constructor.newInstance();
+            } catch (Throwable e) {
+                primaryFailure = e;
+            }
+            try {
+                Field theUnsafe = Unsafe.class.getDeclaredField("theUnsafe");
+                theUnsafe.setAccessible(true);
+                Unsafe unsafe = (Unsafe) theUnsafe.get(null);
                 return clazz.cast(unsafe.allocateInstance(clazz));
-            } catch (InstantiationException e) {
-                throw new IllegalStateException(e);
+            } catch (Throwable fallbackFailure) {
+                IllegalStateException failure = new IllegalStateException(
+                        "Failed to create instance of " + clazz.getName());
+                failure.addSuppressed(primaryFailure);
+                failure.addSuppressed(fallbackFailure);
+                throw failure;
             }
         }
     }

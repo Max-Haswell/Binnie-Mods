@@ -1,12 +1,17 @@
 package binnie.core.genetics;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.google.common.collect.ImmutableSet;
 import com.mojang.authlib.GameProfile;
 
 import forestry.api.apiculture.IBee;
@@ -17,11 +22,45 @@ import forestry.api.apiculture.IBeeListener;
 import forestry.api.apiculture.IBeeModifier;
 import forestry.api.apiculture.IBeekeepingLogic;
 import forestry.api.core.IErrorLogic;
+import forestry.api.core.IErrorState;
 import forestry.api.genetics.IIndividual;
 import forestry.apiculture.InventoryBeeHousing;
 import forestry.core.access.FakeAccessHandler;
 
 public class VirtualBeeHousing extends VirtualHousing implements IBeeHousing, IBeeModifier {
+
+    /** The virtual housing simulates ideal conditions, so it never reports errors. */
+    private static final IErrorLogic NO_ERROR_LOGIC = new IErrorLogic() {
+
+        @Override
+        public boolean setCondition(boolean condition, IErrorState errorState) {
+            return condition;
+        }
+
+        @Override
+        public boolean contains(IErrorState state) {
+            return false;
+        }
+
+        @Override
+        public boolean hasErrors() {
+            return false;
+        }
+
+        @Override
+        public void clearErrors() {}
+
+        @Override
+        public void writeData(DataOutputStream data) throws IOException {}
+
+        @Override
+        public void readData(DataInputStream data) throws IOException {}
+
+        @Override
+        public ImmutableSet<IErrorState> getErrorStates() {
+            return ImmutableSet.of();
+        }
+    };
 
     ArrayList<IBeeModifier> beeModifier = new ArrayList<>();
     private final InventoryBeeHousing beeInventory;
@@ -118,16 +157,17 @@ public class VirtualBeeHousing extends VirtualHousing implements IBeeHousing, IB
 
     @Override
     public IErrorLogic getErrorLogic() {
-        return null;
+        return NO_ERROR_LOGIC;
     }
 
-    // TODO ??
+    // Ideal conditions: the virtual housing exists to compute mutation chances, which assume the
+    // bees can see the sky and are never put into an error state.
     @Override
     public boolean canBlockSeeTheSky() {
         return true;
     }
 
-    // TODO ??
+    // FX are suppressed by parking the coordinates far below the world.
     @Override
     public Vec3 getBeeFXCoordinates() {
         return Vec3.createVectorHelper(0, -100000, 0);
@@ -138,10 +178,9 @@ public class VirtualBeeHousing extends VirtualHousing implements IBeeHousing, IB
         return beeInventory;
     }
 
-    // TODO ??
     @Override
     public Iterable<IBeeListener> getBeeListeners() {
-        return null;
+        return Collections.emptyList();
     }
 
     @Override
@@ -149,6 +188,8 @@ public class VirtualBeeHousing extends VirtualHousing implements IBeeHousing, IB
         return beeModifier;
     }
 
+    // The virtual housing has no beekeeping logic; it is only used to compute mutation chances,
+    // which never consult the beekeeping logic.
     @Override
     public IBeekeepingLogic getBeekeepingLogic() {
         return null;

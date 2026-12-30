@@ -10,7 +10,7 @@ along with new features such as fully breedable flowers and genetic manipulation
 
 [Wiki](https://binnie.mods.wiki/wiki/Main_Page)
 
-[Latest Builds for 1.7.10](https://ci.bymarcin.com/job/Binnie-Mods-MC1.7.10/)
+Latest builds are produced by GitHub Actions; see the Actions tab of this repository.
 
 ### Mods
 
@@ -42,18 +42,28 @@ Removed unused (unfinished) items and blocks: Honey Crystal, Alcohol, etc.
 
 ### Building
 
-The master branch will always contain the latest released version with possibly some bug fixes for that version that will eventually be released.
-New versions will be created in branched named like {mc_version}-{mod_version}
+The `master` branch contains the latest development version for Minecraft 1.7.10.
+Release versions are cut from `release/**` branches and published as GitHub releases / on CurseForge.
+
+This project uses the GTNH build system (RetroFuturaGradle) and targets Minecraft 1.7.10 with Forge 10.13.4.1614.
 
 #### IntelliJ IDEA
 
 1. Execute the following gradle command to setup your workspace and create the necessary idea project files:
 
   ```
-  ./gradlew setupDecompWorkspace idea genIntellijRuns
+  ./gradlew setupCIWorkspace genIntellijRuns
   ```
-  
-2. Open the `Binnie*.ipr` project file using IntelliJ IDEA
 
-3. Select `Minecraft Client` from _Run configurations_ and press the green play button.
+2. Open the project in IntelliJ IDEA.
+
+3. Select the generated `Minecraft Client` run configuration and press the green play button.
 Minecraft should now launch with Binnie and all of its dependencies loaded :)
+
+#### Command line
+
+```
+./gradlew build
+```
+
+produces the mod jar in `build/libs`.
