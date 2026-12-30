@@ -187,13 +187,15 @@ public class ManagerGenetics extends ManagerBase {
         for (ISpeciesRoot root : AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
             fingerprint.append(root.getUID()).append(':');
             fingerprint.append(root.getKaryotype().length).append(':');
-            Collection<IIndividual> templates = root.getIndividualTemplates();
+            Iterable<? extends IIndividual> templates = root.getIndividualTemplates();
+            int templateCount = 0;
             if (templates != null) {
-                fingerprint.append(templates.size()).append(':');
                 for (IIndividual template : templates) {
                     fingerprint.append(System.identityHashCode(template)).append(',');
+                    templateCount++;
                 }
             }
+            fingerprint.append(templateCount).append(':');
             fingerprint.append(';');
         }
         return fingerprint.toString();
