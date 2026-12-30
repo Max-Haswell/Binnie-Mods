@@ -8,6 +8,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import org.apache.logging.log4j.Level;
+
 import binnie.Binnie;
 import binnie.core.craftgui.IWidget;
 import binnie.core.craftgui.controls.ControlText;
@@ -22,6 +24,7 @@ import binnie.core.craftgui.minecraft.control.ControlItemDisplay;
 import binnie.core.genetics.BreedingSystem;
 import binnie.core.util.I18N;
 import binnie.extratrees.FakeWorld;
+import cpw.mods.fml.common.FMLLog;
 import forestry.api.arboriculture.EnumTreeChromosome;
 import forestry.api.arboriculture.IAlleleTreeSpecies;
 import forestry.api.arboriculture.ITree;
@@ -57,7 +60,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
             log = world.getWooLog();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            FMLLog.log(Level.ERROR, e, "[Binnie] Failed to resolve the log block for a tree species page");
         }
 
         ITreeGenome genome = tree.getGenome();
@@ -105,7 +108,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
                     .getIcon(genome.getFruitProvider().getIconIndex(genome, null, 0, 0, 0, 100, false));
             fruitColour = genome.getFruitProvider().getColour(genome, null, 0, 0, 0, 100);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            FMLLog.log(Level.ERROR, ex, "[Binnie] Failed to resolve the fruit icon/colour for a tree species page");
         }
 
         if (leaf != null) {

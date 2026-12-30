@@ -144,7 +144,9 @@ public abstract class BreedingSystem implements IItemStackRepresentative {
         if (getSpeciesRoot().getMutations(false) != null) {
             Set<IMutation> mutations = new LinkedHashSet<>();
             mutations.addAll(getSpeciesRoot().getMutations(false));
-            // TODO Why is this necessary?
+            // ExtraBeeMutation registers itself in the static ExtraBeeMutation.mutations list from its
+            // constructor; those custom bee mutations are not reliably part of the bee root's mutation
+            // registry, so merge them in explicitly (the LinkedHashSet deduplicates any overlap).
             if (this == Binnie.Genetics.beeBreedingSystem) {
                 mutations.addAll(ExtraBeeMutation.mutations);
             }

@@ -11,8 +11,8 @@
     "credits": "Thanks to Sengir, MysteriousAges, Xizzzy and many others",
     "logoFile": "/assets/binniecore/logo.png",
     "parent": "",
-    "requiredMods": [ "Forestry", "gtnhlib@[0.0.10,)" ],
-    "dependencies": [ "Forestry", "gtnhlib@[0.0.10,)" ],
+    "requiredMods": [ "Forestry@[4.12.3,)", "gtnhlib@[0.12.11,)" ],
+    "dependencies": [ "Forestry@[4.12.3,)", "gtnhlib@[0.12.11,)" ],
     "dependants" : [ ],
     "useDependencyInformation" : true
   },

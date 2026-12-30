@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.Queue;
 
+import org.apache.logging.log4j.Level;
+
 import binnie.core.BinnieCore;
 import binnie.core.IInitializable;
 import binnie.extratrees.api.CarpentryManager;
@@ -16,6 +18,7 @@ import binnie.extratrees.block.ILogType;
 import binnie.extratrees.block.PlankType;
 import binnie.extratrees.genetics.ExtraTreeFruitGene;
 import binnie.extratrees.genetics.ExtraTreeSpecies;
+import cpw.mods.fml.common.FMLLog;
 import forestry.api.arboriculture.IAlleleTreeSpecies;
 
 public class ModuleCore implements IInitializable {
@@ -150,7 +153,7 @@ public class ModuleCore implements IInitializable {
             outputFruit.close();
             outputDesigns.close();
         } catch (IOException e) {
-            e.printStackTrace();
+            FMLLog.log(Level.ERROR, e, "[Binnie] Failed to write ExtraTrees reference pages");
         }
     }
 }

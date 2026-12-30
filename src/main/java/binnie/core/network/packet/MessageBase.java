@@ -6,6 +6,9 @@ import java.io.IOException;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 
+import org.apache.logging.log4j.Level;
+
+import cpw.mods.fml.common.FMLLog;
 import io.netty.buffer.ByteBuf;
 
 public class MessageBase {
@@ -20,7 +23,7 @@ public class MessageBase {
         try {
             readData(message.data);
         } catch (IOException e) {
-            e.printStackTrace();
+            FMLLog.log(Level.ERROR, e, "[Binnie] Failed to read packet data");
         }
     }
 

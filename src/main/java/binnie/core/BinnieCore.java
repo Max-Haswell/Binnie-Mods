@@ -5,9 +5,10 @@ import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
-import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.common.MinecraftForge;
+
+import org.apache.logging.log4j.Level;
 
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
@@ -33,6 +34,8 @@ import binnie.core.proxy.IBinnieProxy;
 import binnie.core.triggers.ModuleTrigger;
 import binnie.genetics.item.ItemFieldKit;
 import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
@@ -52,7 +55,7 @@ import forestry.plugins.PluginManager;
         name = BinnieCore.CORE_MOD_NAME,
         version = Tags.VERSION,
         useMetadata = true,
-        dependencies = "after:Forestry@[4.2,),required-after:gtnhlib@[0.0.10,)")
+        dependencies = "after:Forestry@[4.12.3,),required-after:gtnhlib@[0.12.11,)")
 public class BinnieCore extends AbstractMod {
 
     public static final String CORE_MODID = "BinnieCore";
@@ -207,18 +210,23 @@ public class BinnieCore extends AbstractMod {
 
     public static class EventHandler {
 
+        // This handler intentionally runs on both sides: on a dedicated server it pushes the updated
+        // breeding tracker to the player; in single-player it reaches the integrated server the same
+        // way. On a remote client there is no server instance and the handler returns immediately.
         @SubscribeEvent
-        @SideOnly(Side.CLIENT)
         public void handleSpeciesDiscovered(ForestryEvent.SpeciesDiscovered event) {
             try {
-                EntityPlayerMP player = MinecraftServer.getServer().getConfigurationManager()
-                        .func_152612_a(event.username.getName());
+                net.minecraft.server.MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
+                if (server == null || event.tracker == null || event.username == null) {
+                    return;
+                }
+                EntityPlayerMP player = server.getConfigurationManager().func_152612_a(event.username.getName());
                 if (player == null) {
                     return;
                 }
                 event.tracker.synchToPlayer(player);
             } catch (Exception ex) {
-                // ignored
+                FMLLog.log(Level.WARN, ex, "[Binnie] Failed to sync breeding tracker after species discovery");
             }
         }
 

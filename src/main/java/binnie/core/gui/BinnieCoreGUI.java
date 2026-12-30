@@ -5,10 +5,13 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import org.apache.logging.log4j.Level;
+
 import binnie.core.craftgui.WindowFieldKit;
 import binnie.core.craftgui.WindowGenesis;
 import binnie.core.craftgui.minecraft.Window;
 import binnie.core.machines.storage.WindowCompartment;
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.relauncher.Side;
 
 public enum BinnieCoreGUI implements IBinnieGUID {
@@ -37,7 +40,7 @@ public enum BinnieCoreGUI implements IBinnieGUID {
         try {
             window = getWindow(player, object, side);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            FMLLog.log(Level.ERROR, ex, "[Binnie] Failed to open %s GUI", this);
         }
         return window;
     }

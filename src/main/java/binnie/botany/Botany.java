@@ -39,7 +39,6 @@ import binnie.botany.items.ItemPigment;
 import binnie.botany.network.PacketID;
 import binnie.botany.proxy.Proxy;
 import binnie.core.AbstractMod;
-import binnie.core.BinnieCore;
 import binnie.core.Tags;
 import binnie.core.gui.IBinnieGUID;
 import binnie.core.item.ItemMisc;
@@ -149,39 +148,6 @@ public class Botany extends AbstractMod {
         return PacketHandler.class;
     }
 
-    @Deprecated
-    public void onPlantVanilla(PlayerInteractEvent event) {
-        if (!BinnieCore.proxy.isSimulating(event.world)
-                || event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK) {
-            return;
-        }
-        if (event.entityPlayer == null || event.entityPlayer.getHeldItem() == null) {
-            return;
-        }
-
-        World world = event.world;
-        int x = event.x;
-        int y = event.y;
-        int z = event.z;
-        Block block = world.getBlock(x, y, z);
-        int py = -1;
-        if (block instanceof IBlockSoil
-                && (world.isAirBlock(x, y + 1, z) || world.getBlock(x, y, z).isReplaceable(world, x, y, z))) {
-            py = 1;
-        }
-
-        if (py < 0) {
-            return;
-        }
-
-        IFlower flower = BotanyCore.getFlowerRoot().getConversion(event.entityPlayer.getHeldItem());
-        if (flower != null && Gardening.plant(world, x, y + py, z, flower, event.entityPlayer.getGameProfile())
-                && !event.entityPlayer.capabilities.isCreativeMode) {
-            ItemStack heldItem = event.entityPlayer.getHeldItem();
-            heldItem.stackSize--;
-        }
-    }
-
     @Mod.EventHandler
     public void onIMC(FMLInterModComms.IMCEvent event) {
         for (FMLInterModComms.IMCMessage message : event.getMessages()) {
@@ -201,7 +167,7 @@ public class Botany extends AbstractMod {
                 ModuleGardening.queuedAlkalineFertilisers.put(message.getItemStackValue(), 1);
             }
             if (message.key.equals("add-alkaline-fertiliser-2")) {
-                ModuleGardening.queuedAlkalineFertilisers.put(message.getItemStackValue(), 1);
+                ModuleGardening.queuedAlkalineFertilisers.put(message.getItemStackValue(), 2);
             }
         }
     }

@@ -32,7 +32,6 @@ public class ComponentVillageGrove extends StructureVillagePieces.Village {
 
     public static ComponentVillageBeeHouse buildComponent(StructureVillagePieces.Start startPiece, List par1List,
             Random random, int par3, int par4, int par5, int par6, int par7) {
-        System.out.println("GROVE1");
         StructureBoundingBox bbox = StructureBoundingBox
                 .getComponentToAddBoundingBox(par3, par4, par5, 0, 0, 0, 9, 9, 10, par6);
         return (canVillageGoDeeper(bbox) && StructureComponent.findIntersecting(par1List, bbox) == null)
@@ -49,7 +48,6 @@ public class ComponentVillageGrove extends StructureVillagePieces.Village {
             }
             boundingBox.offset(0, field_143015_k - boundingBox.maxY + 4 - 1, 0);
         }
-        System.out.println("GROVE2");
         fillWithBlocks(world, box, 0, 0, 0, 3, 3, 3, Blocks.air, Blocks.air, false);
         fillWithBlocks(world, box, 0, 0, 0, 3, 3, 3, Blocks.stone, Blocks.stone, true);
         return true;

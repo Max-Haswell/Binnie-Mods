@@ -35,7 +35,8 @@ public class BinnieCircuitLayout implements ICircuitLayout {
 
     @Override
     public ICircuitSocketType getSocketType() {
-        // TODO hmm? CircuitSocketType
+        // Binnie circuits are installed directly into Binnie machines, never into Forestry circuit
+        // sockets, so report that there is no compatible socket type.
         return CircuitSocketType.NONE;
     }
 }
