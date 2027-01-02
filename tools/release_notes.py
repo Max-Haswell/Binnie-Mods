@@ -90,7 +90,7 @@ def curated_notes(tag: str) -> str:
 
 
 def install_section(tag: str) -> str:
-    jar = f"binnie-mods-{tag}.jar"
+    jar = f"Binnie.Mods-{tag}.jar"
     return f"""## Установка
 
 1. Скачайте `{jar}` (раздел Assets ниже).
