@@ -284,7 +284,7 @@ binniecore.machine.storage.sort=Сортировка А-Я
 binniecore.machine.storage.filterItems=Включая предметы
 binniecore.machine.storage.filterBlocks=Вклюячая блоки
 
-< %1$s is the name of the pattern >
+# < %1$s is the name of the pattern >
 binniecore.gui.designer.pattern=Шаблон %1$s
 
 binniecore.gui.fieldKit=Полевая лаборатория
@@ -363,7 +363,7 @@ binniecore.gui.tooltip.individual=Образец
 binniecore.gui.tooltip.paper=Бумага
 binniecore.gui.tooltip.noPaper=Нет бумаги!
 
-< Descriptions used for effects in the registry >
+# < Descriptions used for effects in the registry >
 binniecore.allele.extrabees.effect.acid.desc=Растворяет камень и землю
 binniecore.allele.forestry.effectAggressive.desc=Атакует игрока
 binniecore.allele.forestry.effectBeatific.desc=Медленно восстанавливает здоровье игроков
@@ -452,3 +452,19 @@ binniecore.gui.side.west=запад
 binniecore.gui.side.south=юг
 binniecore.gui.side.insertSide=Принимающая сторона: %s
 binniecore.gui.side.extractSide=Выдающая сторона: %s
+
+# Переводы, отсутствовавшие в ru_RU (добавлены для паритета с en_US)
+binniecore.beebooleanmodifier.hellish=Адская имитация
+binniecore.beebooleanmodifier.sealed=Защита от дождя
+binniecore.beebooleanmodifier.self_lighted=Самоосвещение
+binniecore.beebooleanmodifier.sunlight_stimulated=Стимуляция солнечным светом
+binniecore.machine.storage.tooltip.size=Инвентарь %s*%s*%s — %s слотов
+item.containerBucket.name=Ведро
+item.containerCan.name=Банка
+item.containerCapsule.name=Капсула
+item.containerCylinder.name=Баллон
+item.containerGlass.name=Бутыль
+item.containerRefractory.name=Капсула
+item.fieldKit.name=Полевой набор
+item.genesis.name=Генезис
+tile.storage.name=Компартмент

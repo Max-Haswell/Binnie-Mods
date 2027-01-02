@@ -283,7 +283,7 @@ binniecore.machine.storage.sort=字母顺序排序
 binniecore.machine.storage.filterItems=包括物品
 binniecore.machine.storage.filterBlocks=包括方块
 
-< %1$s is the name of the pattern >
+# < %1$s is the name of the pattern >
 binniecore.gui.designer.pattern=%1$s样板
 
 binniecore.gui.fieldKit=实地考察工具包
@@ -362,7 +362,7 @@ binniecore.gui.tooltip.individual=个体
 binniecore.gui.tooltip.paper=纸
 binniecore.gui.tooltip.noPaper=没有纸！
 
-< Descriptions used for effects in the registry >
+# < Descriptions used for effects in the registry >
 binniecore.allele.extrabees.effect.acid.desc=溶解石头和泥土
 binniecore.allele.forestry.effectAggressive.desc=进攻玩家
 binniecore.allele.forestry.effectBeatific.desc=缓慢回复玩家生命

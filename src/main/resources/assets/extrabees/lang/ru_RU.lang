@@ -253,7 +253,7 @@ extrabees.genetics.allele.caveDwelling=пещерности
 extrabees.genetics.allele.tolerantFlyer=дождливости
 
 extrabees.genetics.corrupted=повреждено
-extrabees.genetics.requirements.user=Inspired by %s
+extrabees.genetics.requirements.user=Вдохновлено: %s
 
 
 # КЛАССЫ ПЧЁЛ
@@ -353,17 +353,13 @@ extrabees.species.zinc.desc=
 extrabees.species.titanium.name=Неприступная
 extrabees.species.titanium.desc=
 extrabees.species.bronze.name=Решительная
-extrabees.species.bronze.desc=
 extrabees.species.brass.name=Медная
-extrabees.species.brass.desc=
 extrabees.species.steel.name=Укреплённая
-extrabees.species.steel.desc=
 extrabees.species.tungstate.name=Непобедимая
 extrabees.species.tungstate.desc=
 extrabees.species.nickel.name=Взволнованная
 extrabees.species.nickel.desc=
 extrabees.species.invar.name=Блестящая
-extrabees.species.invar.desc=
 
 # Драгоценная ветвь
 extrabees.species.gold.name=Сверкающая
@@ -371,7 +367,6 @@ extrabees.species.gold.desc=
 extrabees.species.silver.name=Сияющая
 extrabees.species.silver.desc=
 extrabees.species.electrum.name=Драгоценная
-extrabees.species.electrum.desc=
 extrabees.species.platinum.name=Ценная
 extrabees.species.platinum.desc=Оооо, посмотрите, как блестит эта пчела.|Jadedcat, Пчеловод
 
@@ -379,15 +374,10 @@ extrabees.species.platinum.desc=Оооо, посмотрите, как блес�
 extrabees.species.lapis.name=Лазуритовая
 extrabees.species.lapis.desc=
 extrabees.species.sodalite.name=Содалитовая
-extrabees.species.sodalite.desc=
 extrabees.species.pyrite.name=Пиритовая
-extrabees.species.pyrite.desc=
 extrabees.species.bauxite.name=Бокситовая
-extrabees.species.bauxite.desc=
 extrabees.species.cinnabar.name=Киноварная
-extrabees.species.cinnabar.desc=
 extrabees.species.sphalerite.name=Сфалеритовая
-extrabees.species.sphalerite.desc=
 
 # Самоцветовая ветвь
 extrabees.species.emerald.name=Изумрудная
@@ -397,7 +387,6 @@ extrabees.species.ruby.desc=
 extrabees.species.sapphire.name=Сапфировая
 extrabees.species.sapphire.desc=
 extrabees.species.olivine.name=Оливиновая
-extrabees.species.olivine.desc=
 extrabees.species.diamond.name=Алмазная
 extrabees.species.diamond.desc=О, мой бог, это, безусловно, самые блистающие пчелы!|Jadedcat, Пчеловод
 
@@ -433,7 +422,6 @@ extrabees.species.resin.desc=
 extrabees.species.oil.name=Нефтяная
 extrabees.species.oil.desc=
 extrabees.species.peat.name=Консервированная
-extrabees.species.peat.desc=
 
 # Изысканная ветвь
 extrabees.species.distilled.name=Дистиллированная
@@ -481,9 +469,7 @@ extrabees.species.milk.desc="Му-у-у. Я имею в виду, Бз-з-з."|�
 extrabees.species.coffee.name=Кофейная
 extrabees.species.coffee.desc=Единственным недостатком является то, что они на самом деле не варят кофе для вас.|Руководство пчеловода
 extrabees.species.citrus.name=Цитрусовая
-extrabees.species.citrus.desc=
 extrabees.species.mint.name=Мятная
-extrabees.species.mint.desc=
 
 # Болотная ветвь
 extrabees.species.swamp.name=Влажная
@@ -494,14 +480,6 @@ extrabees.species.fungal.name=Грибная
 extrabees.species.fungal.desc=
 
 # Классическая ветвь (АВТОР ЕЁ УДАЛИЛ)
-extrabees.species.marble.name=Мраморная
-extrabees.species.marble.desc="Вау, эти пчелы высечены!" | Таинственный пчеловод
-extrabees.species.roman.name=Готическая
-extrabees.species.roman.desc=Пришел, увидел, победил пуннские кварты|. Sengir Цезарь
-extrabees.species.greek.name=Пчёлы Ренессанса
-extrabees.species.greek.desc=Пчела или не пчела?|Загадки пасечника
-extrabees.species.classical.name=Классическая
-extrabees.species.classical.desc=
 
 # Вулканическая ветвь
 extrabees.species.basalt.name=Озлобленная
@@ -513,8 +491,6 @@ extrabees.species.volcanic.desc=В какой-то момент во время 
 extrabees.species.glowstone.name=Сердитая
 
 # Яростные голодные пчёлы (АВТОР ЕЁ УДАЛИЛ)
-extrabees.species.angry.name=Яростные голодные пчёлы
-extrabees.species.angry.desc=Повышение уровня ярости вызвали их, чтобы найти другой выход для своей агрессии.|Руководство пчеловода
 
 # Заразная ветвь
 extrabees.species.malicious.name=Вредоносная
@@ -658,3 +634,15 @@ extrabees.gui.database.tab.species.further=Дальнейшие возможны
 extrabees.gui.database.tab.branches.overview=Обзор
 extrabees.gui.database.tab.branches.species=Виды
 extrabees.gui.database.tab.breeder=Селекция
+
+# Переводы, отсутствовавшие в ru_RU (добавлены для паритета с en_US)
+extrabees.machine.alveay.unlighting=Затемнитель улья
+extrabees.machine.alveay.unlighting.info=Затемнитель улья заставляет пчёл думать, что сейчас ночь, хотя на улице день.
+item.dictionary.name=База данных пчеловода
+item.hiveFrame.name=Рамка улья
+item.honeyComb.name=Соты
+item.honeyDrop.name=Капля
+item.misc.name=Ресурс
+item.propolis.name=Прополис
+tile.alveary.name=Мутатор
+tile.hive.name=Улей

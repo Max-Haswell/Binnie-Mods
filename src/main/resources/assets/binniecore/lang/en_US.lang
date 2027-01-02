@@ -295,7 +295,7 @@ binniecore.machine.storage.sort=Sort A-Z
 binniecore.machine.storage.filterItems=Include Items
 binniecore.machine.storage.filterBlocks=Include Blocks
 
-< %1$s is the name of the pattern >
+# < %1$s is the name of the pattern >
 binniecore.gui.designer.pattern=%1$s Pattern
 
 item.fieldKit.name=Field Kit
@@ -375,7 +375,7 @@ binniecore.gui.tooltip.individual=Individual
 binniecore.gui.tooltip.paper=Paper
 binniecore.gui.tooltip.noPaper=No Paper!
 
-< Descriptions used for effects in the registry >
+# < Descriptions used for effects in the registry >
 binniecore.allele.extrabees.effect.acid.desc=Dissolves stone and dirt
 binniecore.allele.forestry.effectAggressive.desc=Attacks players
 binniecore.allele.forestry.effectBeatific.desc=Slowly restores health to players
