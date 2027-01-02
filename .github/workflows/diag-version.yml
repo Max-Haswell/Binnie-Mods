@@ -1,0 +1,74 @@
+# TEMPORARY diagnostic workflow - to be deleted before merge.
+name: Diag version
+
+on:
+  push:
+    branches: [ arena/** ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout mod repo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          submodules: recursive
+
+      - name: Determine JDK versions
+        id: list-jdk-versions
+        shell: bash
+        run: |
+          (
+            echo 'java-versions<<EOF'
+            echo 8
+            echo 17
+            echo 21
+            if [[ -f gradle/gradle-daemon-jvm.properties ]]; then
+              yq -pprops -oprops '.toolchainVersion' gradle/gradle-daemon-jvm.properties
+            fi
+            echo EOF
+          ) | tee -a "${GITHUB_OUTPUT}"
+
+      - name: Set up JDK versions
+        uses: actions/setup-java@v5
+        with:
+          java-version: ${{ steps.list-jdk-versions.outputs.java-versions }}
+          distribution: 'zulu'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          build-scan-publish: true
+          build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
+          build-scan-terms-of-use-agree: "yes"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Setup the workspace
+        run: ./gradlew --build-cache --info --stacktrace setupCIWorkspace > setup.log 2>&1 || { grep -A40 "What went wrong" setup.log | head -45 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
+
+      - name: Assemble and inspect jars
+        run: |
+          set +e
+          ./gradlew --build-cache assemble > assemble.log 2>&1
+          code=$?
+          echo "assemble-exit=$code"
+          grep -m1 "BUILD SUCCESSFUL\|BUILD FAILED" assemble.log | while IFS= read -r l; do echo "::error::RESULT: $l"; done
+          awk '/What went wrong/{f=1} f{print} f&&/^\* Try:/{exit}' assemble.log | head -30 | while IFS= read -r l; do echo "::error::$l"; done
+          for j in build/libs/*.jar; do
+            [ -f "$j" ] || continue
+            echo "::error::JAR: $(basename "$j")"
+            ver=$(unzip -p "$j" mcmod.info 2>/dev/null | grep -m1 '"version"' || true)
+            if [ -z "$ver" ]; then
+              ver=$(python3 -c "import zipfile,sys; t=zipfile.ZipFile(sys.argv[1]).read('mcmod.info').decode(); print([l.strip() for l in t.splitlines() if '\"version\"' in l][:2])" "$j" 2>/dev/null || true)
+            fi
+            echo "::error::MCMOD: $ver"
+          done
+          exit $code
