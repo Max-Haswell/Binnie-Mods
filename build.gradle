@@ -7,5 +7,5 @@ plugins {
 // In-jar mod version (mcmod.info / @Mod). GTNH normally derives this from the git tag, but
 // gtnh.modules.gitVersion is disabled in gradle.properties: fork release tags are v1, v2, …
 // while the version inside the jar is plain semver. Bump together with each release tag.
-version = "2.0.0"
-ext.modVersion = "2.0.0"
+version = "3.0.0"
+ext.modVersion = "3.0.0"
