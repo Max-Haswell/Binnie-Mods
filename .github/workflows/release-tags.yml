@@ -12,3 +12,19 @@ jobs:
   release-tags:
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
     secrets: inherit
+
+  # The reusable workflow creates the release titled with the bare tag ("v1").
+  # Retitle it to match the other Max-Haswell forks: "<Mod name> - <tag>".
+  retitle-release:
+    needs: release-tags
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Title the release "Binnie's Mods - <tag>"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit "${{ github.ref_name }}" --title "Binnie's Mods - ${{ github.ref_name }}" \
+            || echo "::warning::Could not retitle release ${{ github.ref_name }} (was it created?)"
