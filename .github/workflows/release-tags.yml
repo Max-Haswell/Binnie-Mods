@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release edit "${{ github.ref_name }}" --title "Binnie's Mods - ${{ github.ref_name }}" \
+          gh release edit "${{ github.ref_name }}" --repo "${{ github.repository }}" --title "Binnie's Mods - ${{ github.ref_name }}" \
             || echo "::warning::Could not retitle release ${{ github.ref_name }} (was it created?)"
 
       - name: Rename assets to Binnie.Mods-<tag>.jar
