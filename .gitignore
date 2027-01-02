@@ -1,8 +1,9 @@
-# Gradle / build output
-.gradle/
-build/
-run/
-logs/
+# Gradle / build output (anchored to repo root: unanchored names would also
+# ignore resource directories such as assets/*/textures/blocks/logs/)
+/.gradle/
+/build/
+/run/
+/logs/
 *.log
 
 # IDE files
@@ -12,7 +13,7 @@ logs/
 .project
 .classpath
 .settings/
-bin/
+/bin/
 
 # OS files
 .DS_Store

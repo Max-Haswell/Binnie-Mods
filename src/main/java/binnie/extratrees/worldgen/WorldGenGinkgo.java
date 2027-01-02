@@ -2,9 +2,9 @@ package binnie.extratrees.worldgen;
 
 import forestry.api.world.ITreeGenData;
 
-public class WorldGenGingko extends WorldGenTree {
+public class WorldGenGinkgo extends WorldGenTree {
 
-    public WorldGenGingko(ITreeGenData tree) {
+    public WorldGenGinkgo(ITreeGenData tree) {
         super(tree);
     }
 
