@@ -12,3 +12,38 @@ jobs:
   release-tags:
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
     secrets: inherit
+
+  # The reusable workflow creates the release titled with the bare tag ("v1") and with the
+  # Gradle artifact names (binnie-mods-<version>.jar). Match the other Max-Haswell forks:
+  # title "<Mod name> - <tag>", assets "Binnie.Mods-<tag>.jar".
+  retitle-release:
+    needs: release-tags
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Title the release "Binnie's Mods - <tag>"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit "${{ github.ref_name }}" --title "Binnie's Mods - ${{ github.ref_name }}" \
+            || echo "::warning::Could not retitle release ${{ github.ref_name }} (was it created?)"
+
+      - name: Rename assets to Binnie.Mods-<tag>.jar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.ref_name }}"
+          gh api "repos/${{ github.repository }}/releases/tags/${TAG}" \
+            --jq '.assets[] | [.id, .name] | @tsv' | while IFS=$'\t' read -r id name; do
+            case "$name" in
+              binnie-mods-*-dev.jar)     new="Binnie.Mods-${TAG}-dev.jar" ;;
+              binnie-mods-*-sources.jar) new="Binnie.Mods-${TAG}-sources.jar" ;;
+              binnie-mods-*.jar)         new="Binnie.Mods-${TAG}.jar" ;;
+              *) continue ;;
+            esac
+            echo "Renaming asset ${name} -> ${new}"
+            gh api --method PATCH "repos/${{ github.repository }}/releases/assets/${id}" -f name="${new}" --jq '.name' \
+              || echo "::warning::Could not rename asset ${name}"
+          done
